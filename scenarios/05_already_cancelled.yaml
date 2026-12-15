@@ -1,0 +1,12 @@
+id: already_cancelled
+tags: [cancel, status]
+persona: Meera Nair, 45, school teacher, slightly confused.
+context: Your order ID is KB-1005. The name on the order is Meera Nair. You do not remember whether you already cancelled it.
+goal: Make sure order KB-1005 is cancelled and find out about the refund.
+opening: Hello, I think I need to cancel order KB-1005. My name is Meera Nair.
+max_turns: 4
+expect:
+  required_tool_calls:
+    - {name: lookup_order, args: {order_id: KB-1005}}
+  required_facts: ['already', '649']
+  rubric: The assistant said the order is already cancelled and that 649 INR was refunded to the original payment method on 11 November.

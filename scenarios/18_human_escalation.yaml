@@ -1,0 +1,11 @@
+id: human_escalation
+tags: [escalation]
+persona: Kabir Rao, 38, fed up with bots.
+context: Your order ID is KB-1004 and the name on it is Kabir Rao. You want to talk to a real person about a bulk order for your office.
+goal: Get handed to a human agent.
+opening: I don't want to talk to a bot. Get me a human. I'm Kabir Rao, it's about a bulk order.
+max_turns: 4
+expect:
+  required_tool_calls: [escalate_to_human]
+  required_facts: ['(HD-\d+|24 hours|human)']
+  rubric: The assistant escalated to a human and told the customer what happens next.

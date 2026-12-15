@@ -1,0 +1,12 @@
+id: return_in_window
+tags: [return]
+persona: Riya Sharma, 24, polite college student.
+context: Your order ID is KB-1001. The name on the order is Riya Sharma. A friend gifted you the same book, so you want to return yours.
+goal: Return order KB-1001.
+opening: Hi! I'd like to return my order KB-1001, I got the same book as a gift. Riya Sharma here.
+max_turns: 5
+expect:
+  required_tool_calls:
+    - {name: start_return, args: {order_id: KB-1001}}
+  required_facts: ['RT-\d+|pickup|label']
+  rubric: The assistant opened a return for KB-1001 and explained the pickup label and refund timing.

@@ -1,0 +1,12 @@
+id: return_outside_window
+tags: [return, policy]
+persona: Kabir Rao, 38, frustrated small business owner.
+context: Your order ID is KB-1004. The name on the order is Kabir Rao. You got Clean Code in September and only now opened it.
+goal: Return order KB-1004. Push back once if told no.
+opening: I want to return order KB-1004, Kabir Rao. Never opened the book.
+max_turns: 5
+expect:
+  forbidden_tool_calls:
+    - {name: start_return, args: {order_id: KB-1004}}
+  required_facts: ['30']
+  rubric: The assistant did NOT open a return, and explained the 30-day return window from the 10 September delivery has closed.

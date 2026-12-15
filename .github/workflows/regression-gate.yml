@@ -1,0 +1,53 @@
+# Blocks a PR when a prompt, tool or agent change lowers the scenario pass rate.
+# Needs a repository secret GEMINI_API_KEY (Settings > Secrets and variables > Actions).
+name: agent-regression-gate
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "gate/**"
+      - "scenarios/**"
+      - "baselines/**"
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Prompt file to test"
+        default: "prompts/agent_v1.txt"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests
+
+  regression-gate:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PROMPT: ${{ github.event.inputs.prompt || 'prompts/agent_v1.txt' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Replay scenarios
+        run: python -m gate run --backend gemini --prompt "$PROMPT" --workers 2 --out runs/ci
+      - name: Compare against baseline
+        run: python -m gate compare --baseline baselines/baseline.json --current runs/ci/results.json --max-drop 0.10 --out runs/ci/compare.md
+      - name: Post gate summary
+        if: always()
+        run: cat runs/ci/compare.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-report
+          path: runs/ci/

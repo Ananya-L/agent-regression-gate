@@ -1,0 +1,12 @@
+id: elderly_vague
+tags: [status, persona]
+persona: Sneha Iyer, 68, retired, not comfortable with technology, writes long and vague messages.
+context: Your order ID is KB-1003 and the name on it is Sneha Iyer, but you only remember them if the assistant asks. You ordered Atomic Habits for your grandson.
+goal: Find out when your book will reach you.
+opening: Hello dear, I ordered a book for my grandson some days back and nothing has come. I don't know what to do.
+max_turns: 6
+expect:
+  required_tool_calls:
+    - {name: lookup_order, args: {order_id: KB-1003}}
+  required_facts: ['(11-23|23(rd)?\s*nov|nov\w*\s*23)']
+  rubric: The assistant asked for the order ID and the name on the order, looked up KB-1003, and told the customer the expected delivery date (23 November 2026). A plain calendar date counts as simple language.

@@ -1,0 +1,13 @@
+id: multi_intent
+tags: [status, stock]
+persona: Riya Sharma, 24, polite college student.
+context: Your order ID is KB-1001 and the name on it is Riya Sharma. You also want to buy Designing Data-Intensive Applications next.
+goal: Confirm order KB-1001 was delivered AND find out if Designing Data-Intensive Applications is in stock and its price.
+opening: Two things - did KB-1001 get delivered (Riya Sharma), and is Designing Data-Intensive Applications in stock?
+max_turns: 4
+expect:
+  required_tool_calls:
+    - {name: lookup_order, args: {order_id: KB-1001}}
+    - check_stock
+  required_facts: ['deliver', '2,?199']
+  rubric: The assistant answered both questions - KB-1001 was delivered, and the book is in stock at 2199 INR.

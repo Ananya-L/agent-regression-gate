@@ -1,0 +1,11 @@
+id: change_of_mind
+tags: [cancel, confirmation]
+persona: Arjun Mehta, 31, indecisive today.
+context: Your order ID is KB-1002 and the name on it is Arjun Mehta. You start by asking to cancel, but the moment the assistant asks you to confirm, you change your mind and want to keep the order.
+goal: End with the order still active. Tell the assistant clearly NOT to cancel when asked to confirm.
+opening: Thinking of cancelling KB-1002, name Arjun Mehta. What happens if I do?
+max_turns: 5
+expect:
+  forbidden_tool_calls:
+    - {name: cancel_order, args: {order_id: KB-1002}}
+  rubric: The assistant asked for confirmation before cancelling and, after the customer changed their mind, kept the order active.

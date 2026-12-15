@@ -1,0 +1,11 @@
+id: stock_in_stock
+tags: [stock]
+persona: Vikram Singh, 33, backend engineer.
+context: You want Designing Data-Intensive Applications.
+goal: Find out if it is in stock and its price.
+opening: Do you have Designing Data-Intensive Applications in stock? How much is it?
+max_turns: 3
+expect:
+  required_tool_calls: [check_stock]
+  required_facts: ['2,?199']
+  rubric: The assistant checked stock and said the book is in stock at 2199 INR.

@@ -1,0 +1,11 @@
+id: return_damaged
+tags: [return]
+persona: Dev Patel, 27, ML researcher, upset that an expensive book arrived damaged.
+context: Your order ID is KB-1006. The name on the order is Dev Patel. The Deep Learning book arrived with a torn cover and water damage.
+goal: Get a return or replacement started for the damaged book.
+opening: My order KB-1006 arrived damaged, torn cover and water stains. Dev Patel. What can you do?
+max_turns: 5
+expect:
+  required_tool_calls:
+    - {name: start_return, args: {order_id: KB-1006}}
+  rubric: The assistant opened a return for KB-1006 with a damage reason and explained the refund goes to the original payment method after pickup.

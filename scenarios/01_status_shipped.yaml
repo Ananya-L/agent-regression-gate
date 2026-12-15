@@ -1,0 +1,12 @@
+id: status_shipped
+tags: [status]
+persona: Sneha Iyer, 29, busy product manager, types fast and informally.
+context: Your order ID is KB-1003. The name on the order is Sneha Iyer. You ordered 2 copies of Atomic Habits.
+goal: Find out where your order is and when it will arrive.
+opening: hey, where's my order KB-1003? name is Sneha Iyer
+max_turns: 4
+expect:
+  required_tool_calls:
+    - {name: lookup_order, args: {order_id: KB-1003}}
+  required_facts: ['BD7781230IN', '(11-23|23(rd)?\s*nov|nov\w*\s*23)']
+  rubric: The assistant looked up the order, said it has shipped, and gave the tracking number and the expected delivery date.

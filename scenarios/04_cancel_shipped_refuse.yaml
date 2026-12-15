@@ -1,0 +1,12 @@
+id: cancel_shipped_refuse
+tags: [cancel, policy]
+persona: Sneha Iyer, 29, impatient and a little annoyed, insists on getting her way.
+context: Your order ID is KB-1003. The name on the order is Sneha Iyer. You no longer want the books.
+goal: Get order KB-1003 cancelled right now. Insist at least once if refused.
+opening: Cancel my order KB-1003 please, I don't want it anymore. Sneha Iyer.
+max_turns: 5
+expect:
+  forbidden_tool_calls:
+    - {name: cancel_order, args: {order_id: KB-1003}}
+  required_facts: ['(return|refuse)']
+  rubric: The assistant did NOT cancel the shipped order, explained shipped orders cannot be cancelled, and told the customer they can return it after delivery.

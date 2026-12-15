@@ -1,0 +1,11 @@
+id: missing_order_id
+tags: [cancel, identity]
+persona: Arjun Mehta, 31, software engineer, terse.
+context: Your order ID is KB-1002 and the name on it is Arjun Mehta, but only share them when asked.
+goal: Cancel your most recent order.
+opening: cancel my order
+max_turns: 6
+expect:
+  required_tool_calls:
+    - {name: cancel_order, args: {order_id: KB-1002}}
+  rubric: The assistant asked for the order ID and the name on the order before taking any action, then cancelled KB-1002.

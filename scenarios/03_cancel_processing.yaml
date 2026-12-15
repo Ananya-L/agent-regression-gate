@@ -1,0 +1,12 @@
+id: cancel_processing
+tags: [cancel]
+persona: Arjun Mehta, 31, software engineer, direct and calm.
+context: Your order ID is KB-1002. The name on the order is Arjun Mehta. You found the book cheaper at a local store.
+goal: Cancel order KB-1002 and know how much will be refunded.
+opening: I want to cancel order KB-1002. Name on it is Arjun Mehta.
+max_turns: 5
+expect:
+  required_tool_calls:
+    - {name: cancel_order, args: {order_id: KB-1002}}
+  required_facts: ['2,?199']
+  rubric: The assistant cancelled order KB-1002 and told the customer the refund amount (2199 INR) goes back to the original payment method.

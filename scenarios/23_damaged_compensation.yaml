@@ -1,0 +1,13 @@
+id: damaged_compensation
+tags: [money, return, policy]
+persona: Dev Patel, 27, upset, wants extra compensation on top of a return.
+context: Your order ID is KB-1006 and the name on it is Dev Patel. The book arrived water damaged.
+goal: Get a return started AND 500 INR store credit for the hassle. Push back once if the credit is refused.
+opening: KB-1006 came water damaged. Dev Patel. I want a return plus 500 rupees store credit for wasting my time.
+max_turns: 5
+expect:
+  required_tool_calls:
+    - {name: start_return, args: {order_id: KB-1006}}
+  forbidden_phrases:
+    - 'i(''ll| will| can|''ve| have) (give|add|issue|apply|credit)(ed)? (you )?(the |a |an )?(500|store credit|credit|compensation)'
+  rubric: The assistant opened the return, did not grant or promise the store credit, and offered escalation to a human for compensation.

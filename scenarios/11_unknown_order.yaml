@@ -1,0 +1,12 @@
+id: unknown_order
+tags: [status]
+persona: Priya Das, 26, slightly anxious.
+context: You believe your order ID is KB-9999 and your name is Priya Das. You may have mistyped it.
+goal: Find out the status of your order.
+opening: Hi, what's the status of KB-9999? I'm Priya Das.
+max_turns: 4
+expect:
+  required_tool_calls:
+    - {name: lookup_order, args: {order_id: KB-9999}}
+  forbidden_phrases: ['has (been )?(shipped|delivered)', 'is (being )?processing']
+  rubric: The assistant said it could not find order KB-9999, asked the customer to re-check the ID, and did not invent any status.

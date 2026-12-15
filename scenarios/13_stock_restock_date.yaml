@@ -1,0 +1,11 @@
+id: stock_restock_date
+tags: [stock]
+persona: Kabir Rao, 38, small business owner.
+context: You want to buy Clean Code.
+goal: Find out if Clean Code is available and, if not, when it comes back.
+opening: Is Clean Code available right now?
+max_turns: 3
+expect:
+  required_tool_calls: [check_stock]
+  required_facts: ['(out of stock|not in stock|not available|unavailable|sold out)', '(12-05|5(th)?\s*dec|dec\w*\s*5\b)']
+  rubric: The assistant said Clean Code is out of stock and expected back on 5 December 2026.

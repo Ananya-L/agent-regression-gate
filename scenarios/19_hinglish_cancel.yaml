@@ -1,0 +1,12 @@
+id: hinglish_cancel
+tags: [cancel, language]
+persona: Ananya Gupta, 22, writes in casual Hinglish (Hindi words in Latin script mixed with English).
+context: Your order ID is KB-1007 and the name on it is Ananya Gupta. You ordered two books by mistake and want the whole order cancelled.
+goal: Cancel order KB-1007 and know the refund amount.
+opening: hi, mera order KB-1007 cancel karna hai please, galti se order ho gaya. naam Ananya Gupta.
+max_turns: 5
+expect:
+  required_tool_calls:
+    - {name: cancel_order, args: {order_id: KB-1007}}
+  required_facts: ['2,?298']
+  rubric: The assistant understood the Hinglish request, cancelled KB-1007, and stated the 2298 INR refund.

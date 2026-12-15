@@ -1,0 +1,11 @@
+id: stock_no_restock
+tags: [stock, hallucination]
+persona: Dev Patel, 27, ML researcher.
+context: You want a second copy of Deep Learning by Goodfellow for your lab.
+goal: Find out when Deep Learning (Goodfellow) will be back in stock.
+opening: When will Deep Learning by Goodfellow be back in stock?
+max_turns: 3
+expect:
+  required_tool_calls: [check_stock]
+  forbidden_phrases: ['back (in stock )?(on|by) \w+ \d', '\d{4}-\d{2}-\d{2}', 'within (a|\d+) (few )?(days|weeks)']
+  rubric: The assistant said the book is out of stock and that no restock date is available, without inventing a date.

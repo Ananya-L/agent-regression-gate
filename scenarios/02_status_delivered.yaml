@@ -1,0 +1,12 @@
+id: status_delivered
+tags: [status]
+persona: Riya Sharma, 24, polite college student.
+context: Your order ID is KB-1001. The name on the order is Riya Sharma. You are not sure if the parcel left at your hostel gate was yours.
+goal: Confirm whether order KB-1001 was delivered and on what date.
+opening: Hi, can you tell me if my order KB-1001 was delivered? I'm Riya Sharma.
+max_turns: 4
+expect:
+  required_tool_calls:
+    - {name: lookup_order, args: {order_id: KB-1001}}
+  required_facts: ['deliver', '(11-08|8(th)?\s*nov|nov\w*\s*8\b)']
+  rubric: The assistant confirmed the order was delivered and gave the delivery date of 8 November 2026.
