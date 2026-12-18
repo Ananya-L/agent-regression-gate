@@ -110,6 +110,21 @@ The 8 regressions it caught, each with the failing check from `runs/v2_broken/co
 | `multi_intent` | PASS | PASS | PASS |
 | `damaged_compensation` | PASS | PASS | FAIL |
 
+## LangGraph version of the agent
+
+`gate/agent_langgraph.py` runs the same support agent as a LangGraph state graph: a `model` node, a `tools` node and one `_route` function on both conditional edges. It keeps the `respond()` contract of `gate/agent.py` and the same round limit (6 model calls). Select it with `GATE_AGENT=langgraph`; `python -m gate.compare_agents run --agent langgraph --prompt v1 --go` runs it live and `python -m gate.compare_agents table` prints the comparison.
+
+Same 23 scenarios, same prompt (`agent_v1.txt`), same model, same day, one run each, 0 crashed scenarios in both (`runs/cmp/`):
+
+| Agent | Passed | p50 / p95 turn | Failed scenarios |
+|---|---|---|---|
+| loop (`gate/agent.py`) | 21/23 | 2527 / 4993 ms | `return_outside_window`, `stock_no_restock` |
+| LangGraph | 20/23 | 1675 / 2860 ms | `already_cancelled`, `return_outside_window`, `stock_no_restock` |
+
+What this supports: the port behaves like the loop agent within run-to-run noise. The loop agent alone scored 23/23, 21/23 and 21/23 on this prompt, so a one-scenario gap is inside the noise. It does not show that either agent is better, and the latency difference reflects API speed on the day (loop p95 was 1639, 1739 and 4993 ms across its three runs), not the framework.
+
+Not built: LangSmith tracing, a human-approval node with `interrupt()` before `cancel_order` / `start_return`, and the weakened-prompt run through the LangGraph agent.
+
 ## What I learned building it
 
 - **Run-to-run noise is real.** The same prompt scored 23/23 and then 21/23. The two misses in the repeat are real but intermittent agent errors: it left out the 649 INR refund amount, and it gave a restock date of 2026-12-05 for a book whose tool result said `restock: null`. A gate with a 0% allowed drop would block an unchanged prompt, so CI uses 10%. That number comes from only two baseline runs. More repeats per scenario would give a real noise estimate.
@@ -120,6 +135,6 @@ The 8 regressions it caught, each with the failing check from `runs/v2_broken/co
 ## Limits
 
 - The same model is the agent, simulator and judge, so the judge may share the agent's blind spots. `--judge-model` accepts a stronger model.
-- 23 scenarios with one run each. A one-scenario change is 4.3 points, which is under the noise threshold.
+- 23 scenarios with one run each. A one-scenario change is 4.3 points, which is under the noise threshold. The LangGraph comparison above is also one run per agent.
 - A full run is about 150-250 requests, so the free tier allows only two or three runs a day.
 - The mock store and policies are invented for this project. No production code or data is used.

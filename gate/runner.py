@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import statistics
 import time
 import traceback
@@ -12,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .agent import SupportAgent
+from .agent_langgraph import LangGraphSupportAgent
 from .judge import judge
 from .report import write_report
 from .simulator import UserSimulator
@@ -37,7 +39,8 @@ def _rel(path: Path) -> str:
 
 def run_scenario(scenario, agent_llm, sim_llm, judge_llm, prompt: str) -> dict:
     t0 = time.perf_counter()
-    agent = SupportAgent(agent_llm, prompt, Store())
+    agent_cls = LangGraphSupportAgent if os.environ.get("GATE_AGENT") == "langgraph" else SupportAgent
+    agent = agent_cls(agent_llm, prompt, Store())
     sim = UserSimulator(sim_llm, scenario)
     turns: list[dict] = []
     user_text = scenario.opening
@@ -126,6 +129,7 @@ def run_all(scenarios, agent_llm, sim_llm, judge_llm, prompt_path: Path, out_dir
             "prompt_file": _rel(prompt_path),
             "prompt_sha256": sha,
             "workers": workers,
+            "agent_impl": os.environ.get("GATE_AGENT", "loop"),
         }
     data = {"meta": meta, "summary": summarize(results, wall), "scenarios": results}
     save(data, out_dir)
